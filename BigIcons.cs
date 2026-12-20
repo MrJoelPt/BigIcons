@@ -25,9 +25,9 @@ using KeePassLib;
 [assembly: AssemblyDescription("Bigger icons and rows in the KeePass groups tree and entries list.")]
 [assembly: AssemblyCompany("MrJoelPt")]
 [assembly: AssemblyProduct("KeePass Plugin")]
-[assembly: AssemblyCopyright("made by MrJoelPt")]
-[assembly: AssemblyVersion("1.7.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyCopyright("Copyright © 2026 MrJoelPt")]
+[assembly: AssemblyVersion("1.8.0.0")]
+[assembly: AssemblyFileVersion("1.8.0.0")]
 
 namespace BigIcons
 {
