@@ -26,7 +26,7 @@ using KeePassLib;
 [assembly: AssemblyCompany("MrJoelPt")]
 [assembly: AssemblyProduct("KeePass Plugin")]
 [assembly: AssemblyCopyright("made by MrJoelPt")]
-[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyVersion("1.7.0.0")]
 [assembly: AssemblyFileVersion("1.4.0.0")]
 
 namespace BigIcons
@@ -494,7 +494,7 @@ namespace BigIcons
 			StartPosition = FormStartPosition.CenterParent;
 			AutoScaleMode = AutoScaleMode.Dpi;
 			AutoScaleDimensions = new SizeF(96F, 96F);
-			ClientSize = new Size(380, 404);
+			ClientSize = new Size(380, 380);
 			BackColor = Color.FromArgb(0xF7, 0xF8, 0xFA);
 			Font = new Font("Segoe UI", 9F);
 			KeyPreview = true;
@@ -524,7 +524,7 @@ namespace BigIcons
 
 			Panel card = new Panel();
 			card.BackColor = Color.White;
-			card.SetBounds(20, 194, ClientSize.Width - 40, 112);
+			card.SetBounds(20, 194, ClientSize.Width - 40, 88);
 			card.Paint += delegate(object s, PaintEventArgs e)
 			{
 				using(Pen p = new Pen(Color.FromArgb(0xE1, 0xE5, 0xEA)))
@@ -535,10 +535,9 @@ namespace BigIcons
 			string strPath = typeof(AboutBigIconsForm).Assembly.Location;
 			AddRow(card, 0, "Developer", "MrJoelPt", null);
 			AddRow(card, 1, "Created", CreatedDate, null);
-			AddRow(card, 2, "Repository", "github.com/MrJoelPt/BigIcons", RepoUrl);
-			AddRow(card, 3, "Plugin", strPath, null);
+			AddRow(card, 2, "Plugin", strPath, null);
 
-			int bw = 104, bh = 32, gap = 10, y = 324;
+			int bw = 104, bh = 32, gap = 10, y = 300;
 			int x0 = (ClientSize.Width - (3 * bw + 2 * gap)) / 2;
 
 			Button bGit = MakeButton("GitHub", x0, y, bw, bh, false);
@@ -558,7 +557,7 @@ namespace BigIcons
 			copy.ForeColor = Muted;
 			copy.Font = new Font("Segoe UI", 8F);
 			copy.TextAlign = ContentAlignment.MiddleCenter;
-			copy.SetBounds(0, 374, ClientSize.Width, 20);
+			copy.SetBounds(0, 350, ClientSize.Width, 20);
 			Controls.Add(copy);
 		}
 
