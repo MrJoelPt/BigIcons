@@ -25,7 +25,7 @@ using KeePassLib;
 [assembly: AssemblyDescription("Bigger icons and rows in the KeePass groups tree and entries list.")]
 [assembly: AssemblyCompany("MrJoelPt")]
 [assembly: AssemblyProduct("KeePass Plugin")]
-[assembly: AssemblyCopyright("Copyright © 2026 MrJoelPt")]
+[assembly: AssemblyCopyright("Copyright \u00A9 2026 MrJoelPt")]
 [assembly: AssemblyVersion("1.8.0.0")]
 [assembly: AssemblyFileVersion("1.8.0.0")]
 
