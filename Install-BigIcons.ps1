@@ -68,7 +68,7 @@ try {
     if (-not (Test-Path $dest)) { Say "Couldn't copy the plugin to:`n$plugins" "Error"; exit 1 }
 }
 
-$msg = "BigIcons 1.5 installed in:`n$plugins`n`n"
+$msg = "BigIcons 1.6 installed in:`n$plugins`n`n"
 $msg += "Start KeePass again to load it.`n`n"
 $msg += "Then go to Tools > Big Icons to pick the size for the entries list and the groups tree."
 Say $msg

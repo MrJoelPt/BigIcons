@@ -26,7 +26,7 @@ using KeePassLib;
 [assembly: AssemblyCompany("MrJoelPt")]
 [assembly: AssemblyProduct("KeePass Plugin")]
 [assembly: AssemblyCopyright("made by MrJoelPt")]
-[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyVersion("1.6.0.0")]
 [assembly: AssemblyFileVersion("1.4.0.0")]
 
 namespace BigIcons
@@ -494,7 +494,7 @@ namespace BigIcons
 			StartPosition = FormStartPosition.CenterParent;
 			AutoScaleMode = AutoScaleMode.Dpi;
 			AutoScaleDimensions = new SizeF(96F, 96F);
-			ClientSize = new Size(380, 430);
+			ClientSize = new Size(380, 404);
 			BackColor = Color.FromArgb(0xF7, 0xF8, 0xFA);
 			Font = new Font("Segoe UI", 9F);
 			KeyPreview = true;
@@ -553,19 +553,12 @@ namespace BigIcons
 			bClose.Click += delegate(object s, EventArgs e) { Close(); };
 			AcceptButton = bClose; CancelButton = bClose;
 
-			Label foot = new Label();
-			foot.Text = "made by MrJoelPt \u2764";
-			foot.ForeColor = Muted;
-			foot.TextAlign = ContentAlignment.MiddleCenter;
-			foot.SetBounds(0, 380, ClientSize.Width, 22);
-			Controls.Add(foot);
-
 			Label copy = new Label();
-			copy.Text = "\u00A9 2026 MrJoelPt";
+			copy.Text = "\u00A9 2026 MrJoelPt \u2764";
 			copy.ForeColor = Muted;
 			copy.Font = new Font("Segoe UI", 8F);
 			copy.TextAlign = ContentAlignment.MiddleCenter;
-			copy.SetBounds(0, 400, ClientSize.Width, 18);
+			copy.SetBounds(0, 374, ClientSize.Width, 20);
 			Controls.Add(copy);
 		}
 
