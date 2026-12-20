@@ -26,7 +26,7 @@ using KeePassLib;
 [assembly: AssemblyCompany("MrJoelPt")]
 [assembly: AssemblyProduct("KeePass Plugin")]
 [assembly: AssemblyCopyright("made by MrJoelPt")]
-[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 [assembly: AssemblyFileVersion("1.4.0.0")]
 
 namespace BigIcons
@@ -112,6 +112,14 @@ namespace BigIcons
 			ToolStripMenuItem tsmi = new ToolStripMenuItem("Big Icons");
 			tsmi.DropDownItems.Add(BuildSizeMenu("Entries list icon size", true));
 			tsmi.DropDownItems.Add(BuildSizeMenu("Groups tree icon size", false));
+			tsmi.DropDownItems.Add(new ToolStripSeparator());
+			ToolStripMenuItem about = new ToolStripMenuItem("About BigIcons...");
+			about.Click += delegate(object sender, EventArgs e)
+			{
+				using(AboutBigIconsForm f = new AboutBigIconsForm())
+					f.ShowDialog(m_mf);
+			};
+			tsmi.DropDownItems.Add(about);
 			return tsmi;
 		}
 
@@ -466,6 +474,198 @@ namespace BigIcons
 				if(t != null) return t;
 			}
 			return null;
+		}
+	}
+
+	internal sealed class AboutBigIconsForm : Form
+	{
+		internal const string RepoUrl = "https://github.com/MrJoelPt/BigIcons";
+		internal const string CreatedDate = "2026-12-20";
+
+		private static readonly Color Accent = Color.FromArgb(0x3F, 0x7F, 0xE0);
+		private static readonly Color AccentDark = Color.FromArgb(0x1C, 0x3F, 0x8F);
+		private static readonly Color Muted = Color.FromArgb(0x6B, 0x78, 0x86);
+
+		public AboutBigIconsForm()
+		{
+			Text = "About BigIcons";
+			FormBorderStyle = FormBorderStyle.FixedDialog;
+			MaximizeBox = false; MinimizeBox = false; ShowInTaskbar = false;
+			StartPosition = FormStartPosition.CenterParent;
+			AutoScaleMode = AutoScaleMode.Dpi;
+			AutoScaleDimensions = new SizeF(96F, 96F);
+			ClientSize = new Size(380, 430);
+			BackColor = Color.FromArgb(0xF7, 0xF8, 0xFA);
+			Font = new Font("Segoe UI", 9F);
+			KeyPreview = true;
+			KeyDown += delegate(object s, KeyEventArgs e) { if(e.KeyCode == Keys.Escape) Close(); };
+
+			PictureBox logo = new PictureBox();
+			logo.Size = new Size(96, 96);
+			logo.Location = new Point((ClientSize.Width - 96) / 2, 20);
+			logo.Image = DrawLogo(96);
+			Controls.Add(logo);
+
+			Label title = new Label();
+			title.Text = "BigIcons";
+			title.Font = new Font("Segoe UI Semibold", 17F);
+			title.TextAlign = ContentAlignment.MiddleCenter;
+			title.SetBounds(0, 124, ClientSize.Width, 36);
+			Controls.Add(title);
+
+			Version v = typeof(AboutBigIconsForm).Assembly.GetName().Version;
+			Label ver = new Label();
+			ver.Text = "Version " + v.Major + "." + v.Minor;
+			ver.ForeColor = Color.FromArgb(0x2E, 0x8B, 0x57);
+			ver.Font = new Font("Segoe UI", 10F);
+			ver.TextAlign = ContentAlignment.MiddleCenter;
+			ver.SetBounds(0, 160, ClientSize.Width, 22);
+			Controls.Add(ver);
+
+			Panel card = new Panel();
+			card.BackColor = Color.White;
+			card.SetBounds(20, 194, ClientSize.Width - 40, 112);
+			card.Paint += delegate(object s, PaintEventArgs e)
+			{
+				using(Pen p = new Pen(Color.FromArgb(0xE1, 0xE5, 0xEA)))
+					e.Graphics.DrawRectangle(p, 0, 0, card.Width - 1, card.Height - 1);
+			};
+			Controls.Add(card);
+
+			string strPath = typeof(AboutBigIconsForm).Assembly.Location;
+			AddRow(card, 0, "Developer", "MrJoelPt", null);
+			AddRow(card, 1, "Created", CreatedDate, null);
+			AddRow(card, 2, "Repository", "github.com/MrJoelPt/BigIcons", RepoUrl);
+			AddRow(card, 3, "Plugin", strPath, null);
+
+			int bw = 104, bh = 32, gap = 10, y = 324;
+			int x0 = (ClientSize.Width - (3 * bw + 2 * gap)) / 2;
+
+			Button bGit = MakeButton("GitHub", x0, y, bw, bh, false);
+			bGit.Click += delegate(object s, EventArgs e) { OpenUrl(RepoUrl); };
+			Button bFolder = MakeButton("Plugin folder", x0 + bw + gap, y, bw, bh, false);
+			bFolder.Click += delegate(object s, EventArgs e)
+			{
+				try { System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + strPath + "\""); }
+				catch(Exception) { }
+			};
+			Button bClose = MakeButton("Close", x0 + 2 * (bw + gap), y, bw, bh, true);
+			bClose.Click += delegate(object s, EventArgs e) { Close(); };
+			AcceptButton = bClose; CancelButton = bClose;
+
+			Label foot = new Label();
+			foot.Text = "made by MrJoelPt \u2764";
+			foot.ForeColor = Muted;
+			foot.TextAlign = ContentAlignment.MiddleCenter;
+			foot.SetBounds(0, 380, ClientSize.Width, 22);
+			Controls.Add(foot);
+
+			Label copy = new Label();
+			copy.Text = "\u00A9 2026 MrJoelPt";
+			copy.ForeColor = Muted;
+			copy.Font = new Font("Segoe UI", 8F);
+			copy.TextAlign = ContentAlignment.MiddleCenter;
+			copy.SetBounds(0, 400, ClientSize.Width, 18);
+			Controls.Add(copy);
+		}
+
+		private void AddRow(Panel card, int i, string strKey, string strVal, string strUrl)
+		{
+			int y = 10 + i * 24;
+			Label k = new Label();
+			k.Text = strKey; k.ForeColor = Muted; k.AutoSize = false;
+			k.SetBounds(14, y, 86, 20);
+			card.Controls.Add(k);
+
+			Label val;
+			if(strUrl != null)
+			{
+				LinkLabel ll = new LinkLabel();
+				ll.LinkColor = Accent; ll.ActiveLinkColor = AccentDark;
+				ll.LinkBehavior = LinkBehavior.HoverUnderline;
+				ll.LinkClicked += delegate(object s, LinkLabelLinkClickedEventArgs e) { OpenUrl(strUrl); };
+				val = ll;
+			}
+			else val = new Label();
+			val.Text = strVal; val.AutoSize = false; val.AutoEllipsis = true;
+			val.SetBounds(104, y, card.Width - 118, 20);
+			card.Controls.Add(val);
+			if(strUrl == null && strVal.Length > 30)
+			{
+				ToolTip tt = new ToolTip();
+				tt.SetToolTip(val, strVal);
+			}
+		}
+
+		private Button MakeButton(string strText, int x, int y, int w, int h, bool bPrimary)
+		{
+			Button b = new Button();
+			b.Text = strText;
+			b.SetBounds(x, y, w, h);
+			b.FlatStyle = FlatStyle.Flat;
+			b.Cursor = Cursors.Hand;
+			if(bPrimary)
+			{
+				b.BackColor = Accent; b.ForeColor = Color.White;
+				b.FlatAppearance.BorderColor = AccentDark;
+				b.Font = new Font("Segoe UI Semibold", 9F);
+			}
+			else
+			{
+				b.BackColor = Color.White; b.ForeColor = Color.FromArgb(0x14, 0x21, 0x2E);
+				b.FlatAppearance.BorderColor = Color.FromArgb(0xD0, 0xD6, 0xDD);
+			}
+			Controls.Add(b);
+			return b;
+		}
+
+		private static void OpenUrl(string strUrl)
+		{
+			try { System.Diagnostics.Process.Start(strUrl); }
+			catch(Exception) { }
+		}
+
+		private static GraphicsPath RoundRect(RectangleF r, float rad)
+		{
+			GraphicsPath gp = new GraphicsPath();
+			float d = rad * 2;
+			gp.AddArc(r.X, r.Y, d, d, 180, 90);
+			gp.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+			gp.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+			gp.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+			gp.CloseFigure();
+			return gp;
+		}
+
+		// Logo: blue tile, one big icon square plus three small ones (big vs small icons)
+		internal static Bitmap DrawLogo(int px)
+		{
+			Bitmap bmp = new Bitmap(px, px);
+			using(Graphics g = Graphics.FromImage(bmp))
+			{
+				g.SmoothingMode = SmoothingMode.AntiAlias;
+				float s = px / 128f;
+				RectangleF tile = new RectangleF(4 * s, 4 * s, 120 * s, 120 * s);
+				using(GraphicsPath gp = RoundRect(tile, 26 * s))
+				using(LinearGradientBrush br = new LinearGradientBrush(tile, Accent, AccentDark, 90f))
+					g.FillPath(br, gp);
+
+				using(GraphicsPath big = RoundRect(new RectangleF(18 * s, 18 * s, 62 * s, 62 * s), 12 * s))
+				using(SolidBrush w = new SolidBrush(Color.White))
+					g.FillPath(w, big);
+				using(GraphicsPath inner = RoundRect(new RectangleF(30 * s, 30 * s, 38 * s, 38 * s), 8 * s))
+				using(SolidBrush y = new SolidBrush(Color.FromArgb(0xFF, 0xC4, 0x00)))
+					g.FillPath(y, inner);
+
+				float[][] smalls = new float[][] {
+					new float[] { 90, 18 }, new float[] { 90, 52 }, new float[] { 18, 90 },
+					new float[] { 52, 90 }, new float[] { 90, 90 } };
+				using(SolidBrush w2 = new SolidBrush(Color.FromArgb(200, 255, 255, 255)))
+				foreach(float[] p in smalls)
+					using(GraphicsPath sm = RoundRect(new RectangleF(p[0] * s, p[1] * s, 22 * s, 22 * s), 5 * s))
+						g.FillPath(w2, sm);
+			}
+			return bmp;
 		}
 	}
 }

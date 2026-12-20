@@ -7,6 +7,7 @@ A KeePass 2.x plugin that makes the icons and rows bigger in the **groups tree**
 - **Tools › Big Icons** menu with separate sizes for groups and entries: 16, 20, 24, 32, 40, 48 or 64 px.
 - Standard icons use KeePass's own high-resolution images; custom icons are rescaled from their full-size image.
 - Settings are saved in the KeePass config and reapplied when you open or close a database.
+- **Tools › Big Icons › About BigIcons** shows the version, plugin location and a link to this repo.
 - Works with the [FluentTheme](https://github.com/WestMc002/KeePass-Fluent-Theme) plugin. With FluentTheme on, the entries list goes up to 36 px and its row height is raised to fit.
 
 ## Install
